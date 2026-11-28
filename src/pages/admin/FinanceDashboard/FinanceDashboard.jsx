@@ -195,7 +195,7 @@ export default function FinanceDashboard() {
           {products.data && productList.length === 0 && <p className={shared.muted}>Nenhuma venda no período.</p>}
           {productList.length > 0 && (
             <div className={styles.tableWrap}>
-              <table className={styles.table}>
+              <table className={cn(styles.table, shared.stackTable)}>
                 <thead>
                   <tr>
                     <th scope="col">Produto</th>
@@ -216,20 +216,20 @@ export default function FinanceDashboard() {
                             .join(' · ')}
                         </span>
                       </th>
-                      <td>{p.quantity}</td>
-                      <td>{formatMoney(p.revenue)}</td>
-                      <td>{p.cost_known ? formatMoney(p.cost) : <span title="Registre compras com custo para calcular">—</span>}</td>
-                      <td className={cn(p.cost_known && (p.profit >= 0 ? styles.positive : styles.negative))}>{p.cost_known ? formatMoney(p.profit) : '—'}</td>
+                      <td data-label="Qtd.">{p.quantity}</td>
+                      <td data-label="Receita">{formatMoney(p.revenue)}</td>
+                      <td data-label="Custo">{p.cost_known ? formatMoney(p.cost) : <span title="Registre compras com custo para calcular">—</span>}</td>
+                      <td data-label="Lucro" className={cn(p.cost_known && (p.profit >= 0 ? styles.positive : styles.negative))}>{p.cost_known ? formatMoney(p.profit) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
                   <tr>
                     <th scope="row">Total</th>
-                    <td>{totals.qty}</td>
-                    <td>{formatMoney(totals.revenue)}</td>
-                    <td>{formatMoney(totals.cost)}</td>
-                    <td>{formatMoney(totals.profit)}</td>
+                    <td data-label="Qtd.">{totals.qty}</td>
+                    <td data-label="Receita">{formatMoney(totals.revenue)}</td>
+                    <td data-label="Custo">{formatMoney(totals.cost)}</td>
+                    <td data-label="Lucro">{formatMoney(totals.profit)}</td>
                   </tr>
                 </tfoot>
               </table>

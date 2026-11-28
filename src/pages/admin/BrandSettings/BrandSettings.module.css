@@ -1,5 +1,6 @@
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -51,6 +52,7 @@
 /* Cores */
 .colors {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin-top: var(--space-3);
 }
@@ -260,15 +262,19 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* Duas colunas só quando sobra espaço ao lado do menu lateral */
+@media (min-width: 1200px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
   }
   .side {
     position: sticky;
     top: calc(56px + var(--space-4));
   }
+}
+
+@media (min-width: 1024px) {
   .actions {
     position: static;
     justify-content: space-between;

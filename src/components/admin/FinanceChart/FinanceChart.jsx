@@ -1,6 +1,7 @@
 // Entradas x saídas por período em barras agrupadas (SVG puro), com
 // tooltip ao passar/tocar e tabela oculta para leitores de tela.
 import { useState } from 'react'
+import { useElementWidth } from '../../../hooks/useElementWidth'
 import { formatMoney } from '../../../utils/money'
 import styles from './FinanceChart.module.css'
 
@@ -23,16 +24,18 @@ function compact(n) {
 export function FinanceChart({ data, title = 'Entradas e saídas' }) {
   const [active, setActive] = useState(null)
   const max = niceMax(Math.max(0, ...data.flatMap((d) => [d.income, d.expense])))
-  const width = 640
+  const [chartRef, measured] = useElementWidth(640)
+  // desenha no tamanho real: no celular o texto dos eixos não encolhe
+  const width = Math.max(240, measured)
   const plotH = HEIGHT - PAD_TOP - PAD_BOTTOM
   const slot = (width - PAD_LEFT) / Math.max(1, data.length)
   const barW = Math.max(3, Math.min(12, slot * 0.34))
-  const labelEvery = Math.ceil(data.length / 8)
+  const labelEvery = Math.ceil(data.length / Math.max(2, Math.floor((width - PAD_LEFT) / 56)))
   const y = (v) => PAD_TOP + plotH - (v / max) * plotH
   const current = active !== null ? data[active] : null
 
   return (
-    <figure className={styles.figure}>
+    <figure ref={chartRef} className={styles.figure}>
       <figcaption className={styles.legend}>
         <span className={styles.key}>
           <span className={`${styles.swatch} ${styles.income}`} /> Entradas

@@ -91,13 +91,23 @@
     position: sticky;
     top: 0;
     align-self: flex-start;
-    width: 280px;
+    width: 248px;
     height: 100vh;
     height: 100dvh;
     flex-shrink: 0;
   }
   .bottomNav {
     display: none;
+  }
+  .content {
+    padding: var(--space-6) var(--space-6) var(--space-10);
+  }
+}
+
+/* Notebooks maiores: menu e respiro completos */
+@media (min-width: 1280px) {
+  .sidebar {
+    width: 280px;
   }
   .content {
     padding: var(--space-6) var(--space-8) var(--space-10);

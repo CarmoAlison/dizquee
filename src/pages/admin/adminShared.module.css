@@ -141,11 +141,13 @@ a.rowTitle:hover {
 
 .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .formGrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -158,6 +160,70 @@ a.rowTitle:hover {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+/* Tabela que vira blocos no celular: cada linha é um cartãozinho em 2
+   colunas, com o rótulo (data-label) acima de cada valor. A célula
+   th[scope=row] vira o título; .stackFull ocupa a linha toda. */
+@media (max-width: 639px) {
+  .stackTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .stackTable,
+  .stackTable tbody,
+  .stackTable tfoot {
+    display: block;
+    width: 100%;
+  }
+
+  .stackTable tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stackTable tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .stackTable tfoot tr {
+    border-top: 2px solid var(--color-border-strong);
+    border-bottom: 0;
+  }
+
+  .stackTable tr > th,
+  .stackTable tr > td {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .stackTable tr > th[scope='row'],
+  .stackTable tr > .stackFull {
+    grid-column: 1 / -1;
+  }
+
+  .stackTable tr > th[scope='row'] {
+    font-size: var(--text-md);
+  }
+
+  .stackTable tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-muted);
+  }
 }
 
 @media (min-width: 1024px) {

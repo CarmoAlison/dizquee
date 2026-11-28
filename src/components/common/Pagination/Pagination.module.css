@@ -1,5 +1,6 @@
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -9,4 +10,17 @@
 .info {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Telas bem estreitas: a contagem fica em cima e os botões dividem a linha */
+@media (max-width: 379px) {
+  .info {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .pagination > :not(.info) {
+    flex: 1;
+  }
 }

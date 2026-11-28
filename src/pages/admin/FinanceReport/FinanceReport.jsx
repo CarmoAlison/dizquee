@@ -98,102 +98,108 @@ export default function FinanceReport() {
 
         <section className={styles.section}>
           <h2>Por categoria</h2>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Categoria</th>
-                <th>Tipo</th>
-                <th className={styles.num}>Pago / recebido</th>
-                <th className={styles.num}>Pendente</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.by_category.map((c) => (
-                <tr key={c.category_id}>
-                  <td>
-                    <span className={styles.swatch} style={{ background: c.color || '#ccc' }} />
-                    {c.name}
-                  </td>
-                  <td>{ENTRY_TYPES[c.type].label}</td>
-                  <td className={styles.num}>{formatMoney(c.paid || 0)}</td>
-                  <td className={styles.num}>{formatMoney(c.pending || 0)}</td>
-                </tr>
-              ))}
-              {s.by_category.length === 0 && (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
                 <tr>
-                  <td colSpan={4}>Nenhum lançamento no período.</td>
+                  <th>Categoria</th>
+                  <th>Tipo</th>
+                  <th className={styles.num}>Pago / recebido</th>
+                  <th className={styles.num}>Pendente</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {s.by_category.map((c) => (
+                  <tr key={c.category_id}>
+                    <td>
+                      <span className={styles.swatch} style={{ background: c.color || '#ccc' }} />
+                      {c.name}
+                    </td>
+                    <td>{ENTRY_TYPES[c.type].label}</td>
+                    <td className={styles.num}>{formatMoney(c.paid || 0)}</td>
+                    <td className={styles.num}>{formatMoney(c.pending || 0)}</td>
+                  </tr>
+                ))}
+                {s.by_category.length === 0 && (
+                  <tr>
+                    <td colSpan={4}>Nenhum lançamento no período.</td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {products.length > 0 && (
           <section className={styles.section}>
             <h2>Vendas por produto</h2>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Produto</th>
-                  <th className={styles.num}>Qtd.</th>
-                  <th className={styles.num}>Receita</th>
-                  <th className={styles.num}>Custo</th>
-                  <th className={styles.num}>Lucro</th>
-                </tr>
-              </thead>
-              <tbody>
-                {products.map((p) => (
-                  <tr key={p.product_id}>
-                    <td>{p.product_name}</td>
-                    <td className={styles.num}>{p.quantity}</td>
-                    <td className={styles.num}>{formatMoney(p.revenue)}</td>
-                    <td className={styles.num}>{p.cost_known ? formatMoney(p.cost) : '—'}</td>
-                    <td className={styles.num}>{p.cost_known ? formatMoney(p.profit) : '—'}</td>
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th className={styles.num}>Qtd.</th>
+                    <th className={styles.num}>Receita</th>
+                    <th className={styles.num}>Custo</th>
+                    <th className={styles.num}>Lucro</th>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td>Total</td>
-                  <td className={styles.num}>{products.reduce((a, p) => a + p.quantity, 0)}</td>
-                  <td className={styles.num}>{formatMoney(totals.revenue)}</td>
-                  <td className={styles.num}>{formatMoney(totals.cost)}</td>
-                  <td className={styles.num}>{formatMoney(totals.profit)}</td>
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody>
+                  {products.map((p) => (
+                    <tr key={p.product_id}>
+                      <td>{p.product_name}</td>
+                      <td className={styles.num}>{p.quantity}</td>
+                      <td className={styles.num}>{formatMoney(p.revenue)}</td>
+                      <td className={styles.num}>{p.cost_known ? formatMoney(p.cost) : '—'}</td>
+                      <td className={styles.num}>{p.cost_known ? formatMoney(p.profit) : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>Total</td>
+                    <td className={styles.num}>{products.reduce((a, p) => a + p.quantity, 0)}</td>
+                    <td className={styles.num}>{formatMoney(totals.revenue)}</td>
+                    <td className={styles.num}>{formatMoney(totals.cost)}</td>
+                    <td className={styles.num}>{formatMoney(totals.profit)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           </section>
         )}
 
         <section className={styles.section}>
           <h2>Lançamentos ({entries.length})</h2>
-          <table className={cn(styles.table, styles.small)}>
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Descrição</th>
-                <th>Categoria</th>
-                <th>Situação</th>
-                <th className={styles.num}>Valor</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((e) => (
-                <tr key={e.id}>
-                  <td>{short(e.ref_date)}</td>
-                  <td>
-                    {e.description}
-                    {e.source !== 'manual' && <span className={styles.source}> · {ENTRY_SOURCES[e.source]}</span>}
-                  </td>
-                  <td>{e.finance_categories?.name}</td>
-                  <td>{statusLabel(e.type, e.status)}</td>
-                  <td className={cn(styles.num, e.type === 'income' ? styles.income : styles.expense)}>
-                    {e.type === 'income' ? '+' : '−'} {formatMoney(e.amount)}
-                  </td>
+          <div className={styles.tableWrap}>
+            <table className={cn(styles.table, styles.small)}>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Situação</th>
+                  <th className={styles.num}>Valor</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {entries.map((e) => (
+                  <tr key={e.id}>
+                    <td>{short(e.ref_date)}</td>
+                    <td>
+                      {e.description}
+                      {e.source !== 'manual' && <span className={styles.source}> · {ENTRY_SOURCES[e.source]}</span>}
+                    </td>
+                    <td>{e.finance_categories?.name}</td>
+                    <td>{statusLabel(e.type, e.status)}</td>
+                    <td className={cn(styles.num, e.type === 'income' ? styles.income : styles.expense)}>
+                      {e.type === 'income' ? '+' : '−'} {formatMoney(e.amount)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <footer className={styles.footer}>

@@ -133,3 +133,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Celular: a tabela vira blocos (adminShared .stackTable); ações em linha própria */
+@media (max-width: 639px) {
+  .actions {
+    justify-content: flex-start;
+    padding-top: var(--space-1);
+  }
+
+  .actions > :first-child {
+    flex: 1;
+  }
+}

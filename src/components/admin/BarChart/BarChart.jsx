@@ -2,6 +2,7 @@
 // arredondado, grade discreta, tooltip ao passar/tocar e tabela oculta
 // para leitores de tela.
 import { useState } from 'react'
+import { useElementWidth } from '../../../hooks/useElementWidth'
 import styles from './BarChart.module.css'
 
 const HEIGHT = 180
@@ -19,16 +20,18 @@ function niceMax(value) {
 export function BarChart({ data, title, valueLabel = 'valor' }) {
   const [active, setActive] = useState(null)
   const max = niceMax(Math.max(0, ...data.map((d) => d.value)))
-  const width = 600
+  const [chartRef, measured] = useElementWidth(600)
+  // desenha no tamanho real: no celular o texto dos eixos não encolhe
+  const width = Math.max(240, measured)
   const plotH = HEIGHT - PAD_TOP - PAD_BOTTOM
   const slot = (width - PAD_LEFT) / Math.max(1, data.length)
   const barW = Math.max(4, Math.min(14, slot * 0.62))
   const ticks = [0, max / 2, max]
-  const labelEvery = Math.ceil(data.length / 8)
+  const labelEvery = Math.ceil(data.length / Math.max(2, Math.floor((width - PAD_LEFT) / 52)))
 
   return (
     <figure className={styles.figure}>
-      <div className={styles.chart} onMouseLeave={() => setActive(null)}>
+      <div ref={chartRef} className={styles.chart} onMouseLeave={() => setActive(null)}>
         <svg viewBox={`0 0 ${width} ${HEIGHT}`} className={styles.svg} role="img" aria-label={title}>
           {ticks.map((t) => {
             const y = PAD_TOP + plotH - (t / max) * plotH

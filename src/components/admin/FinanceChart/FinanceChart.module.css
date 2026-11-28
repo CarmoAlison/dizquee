@@ -66,3 +66,11 @@
   fill: var(--color-accent-1-strong);
   background: var(--color-accent-1-strong);
 }
+
+@media (max-width: 639px) {
+  .tip {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: var(--text-xs);
+  }
+}

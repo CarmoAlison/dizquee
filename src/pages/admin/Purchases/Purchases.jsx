@@ -109,7 +109,7 @@ export default function Purchases() {
               </div>
               {open === p.id && (
                 <div className={styles.items}>
-                  <table className={styles.table}>
+                  <table className={cn(styles.table, shared.stackTable)}>
                     <thead>
                       <tr>
                         <th scope="col">Item</th>
@@ -121,12 +121,12 @@ export default function Purchases() {
                     <tbody>
                       {p.purchase_items.map((i) => (
                         <tr key={i.id}>
-                          <td>
+                          <th scope="row">
                             {i.product_name} · {i.variant_name}
-                          </td>
-                          <td>{i.quantity}</td>
-                          <td>{formatMoney(i.unit_cost)}</td>
-                          <td>{formatMoney(i.unit_cost * i.quantity)}</td>
+                          </th>
+                          <td data-label="Qtd.">{i.quantity}</td>
+                          <td data-label="Custo un.">{formatMoney(i.unit_cost)}</td>
+                          <td data-label="Subtotal">{formatMoney(i.unit_cost * i.quantity)}</td>
                         </tr>
                       ))}
                     </tbody>

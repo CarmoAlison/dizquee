@@ -244,3 +244,25 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* Tabelas largas rolam dentro da folha no celular, sem estourar a página */
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 700px) {
+  .tableWrap .table {
+    min-width: 460px;
+  }
+}
+
+@media print {
+  .tableWrap {
+    overflow: visible;
+  }
+
+  .tableWrap .table {
+    min-width: 0;
+  }
+}

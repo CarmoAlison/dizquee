@@ -45,6 +45,7 @@ export default function QuickSale() {
   const [last, setLast] = useState(null)
   const products = (catalog.data || []).filter((p) => p.lot)
   const total = lines.reduce((sum, l) => sum + l.unit_price * l.quantity, 0)
+  const itemCount = lines.reduce((n, l) => n + l.quantity, 0)
 
   const addLine = (line) => {
     setLines((list) => {
@@ -184,6 +185,25 @@ export default function QuickSale() {
           <p className={shared.muted}>O valor final segue o lote vigente no momento da venda.</p>
         </section>
       </div>
+
+      {/* Celular: o resumo fica lá embaixo; esta barra mostra o total e leva até ele */}
+      {lines.length > 0 && (
+        <div className={styles.mobileBar}>
+          <span className={styles.mobileBarInfo}>
+            <span>
+              {itemCount} {itemCount === 1 ? 'item' : 'itens'}
+            </span>
+            <strong>{formatMoney(total)}</strong>
+          </span>
+          <Button
+            size="sm"
+            iconRight="chevronRight"
+            onClick={() => document.getElementById('venda')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            Fechar venda
+          </Button>
+        </div>
+      )}
 
       {picking && <PickModal product={picking} onClose={() => setPicking(null)} onAdd={addLine} />}
     </>

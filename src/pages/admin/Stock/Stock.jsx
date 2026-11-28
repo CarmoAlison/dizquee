@@ -102,7 +102,7 @@ export default function Stock() {
               {g.name} {!g.active && <span className={cn(shared.badge, shared.badgeWarning)}>Oculto na loja</span>}
             </h2>
             <div className={styles.tableWrap}>
-              <table className={styles.table}>
+              <table className={cn(styles.table, shared.stackTable)}>
                 <thead>
                   <tr>
                     <th scope="col">Variação</th>
@@ -119,14 +119,14 @@ export default function Stock() {
                   {g.variants.map((v) => (
                     <tr key={v.variant_id} className={cn(!v.variant_active && styles.inactive)}>
                       <th scope="row">{v.variant_name}</th>
-                      <td>
+                      <td data-label="Estoque">
                         <span className={cn(styles.stock, isLow(v) && styles.low, v.stock === 0 && styles.zero)}>{v.stock}</span>
                         {v.low_stock_alert !== null && <span className={styles.alertHint}>alerta ≤ {v.low_stock_alert}</span>}
                       </td>
-                      <td>{v.reserved}</td>
-                      <td>{v.sold}</td>
-                      <td>{v.avg_cost !== null ? formatMoney(v.avg_cost) : '—'}</td>
-                      <td className={styles.actions}>
+                      <td data-label="Reservado">{v.reserved}</td>
+                      <td data-label="Vendido">{v.sold}</td>
+                      <td data-label="Custo médio">{v.avg_cost !== null ? formatMoney(v.avg_cost) : '—'}</td>
+                      <td className={cn(styles.actions, shared.stackFull)}>
                         <Button size="sm" variant="secondary" onClick={() => setAdjusting(v)}>
                           Ajustar
                         </Button>
